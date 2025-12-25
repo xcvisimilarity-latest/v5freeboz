@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>XCVI V5 • FREE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* === PROFESSIONAL RESET === */
+        :root {
+            --primary-blue: #0066FF;
+            --neon-cyan: #00F7FF;
+            --dark-bg: #050514;
+            --panel-bg: rgba(10, 20, 40, 0.85);
+            --gold-vip: linear-gradient(135deg, #FFD700 0%, #FFAA00 100%);
+            --text-light: #E6F7FF;
+            --border-glow: rgba(0, 103, 255, 0.4);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: var(--dark-bg);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            color: var(--text-light);
+            touch-action: manipulation;
+        }
+        
+        /* === MAIN CONTAINER - MILITER PRECISION === */
+        .app-container {
+            width: 100%;
+            height: 100vh;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: 
+                radial-gradient(ellipse at 20% 10%, rgba(0, 80, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(ellipse at 80% 90%, rgba(0, 247, 255, 0.05) 0%, transparent 40%),
+                #000000;
+            border-left: 1px solid rgba(0, 80, 255, 0.15);
+            border-right: 1px solid rgba(0, 80, 255, 0.15);
+        }
+        
+        /* === HEADER SECTION === */
+        .header-section {
+            width: 100%;
+            margin-bottom: 28px;
+        }
+        
+        .header-image {
+            width: 100%;
+            height: 160px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+        
+        .header-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        }
+        
+        .header-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .title-group {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+        
+        .main-title {
+            font-size: 4.2rem;
+            font-weight: 900;
+            letter-spacing: 12px;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--primary-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 40px rgba(0, 247, 255, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .main-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-blue), transparent);
+        }
+        
+        .subtitle {
+            font-size: 1.05rem;
+            letter-spacing: 4px;
+            color: rgba(160, 231, 255, 0.9);
+            font-weight: 400;
+            margin-top: 12px;
+        }
+        
+        .security-badges {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 20px;
+        }
+        
+        .badge {
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .badge.vip {
+            background: var(--gold-vip);
+            color: #000;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+        }
+        
+        .badge.secure {
+            background: rgba(0, 40, 100, 0.7);
+            color: var(--neon-cyan);
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 5px 20px rgba(0, 103, 255, 0.2);
+        }
+        
+        /* === CONTENT STAGES === */
+        .content-stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+        
+        /* --- LOADING STAGE --- */
+        .loading-group {
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+        
+        .loading-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            color: rgba(160, 231, 255, 0.9);
+        }
+        
+        .progress-container {
+            height: 16px;
+            background: rgba(20, 30, 50, 0.6);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 80, 255, 0.3);
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 32px;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, 
+                #0033AA 0%, 
+                var(--primary-blue) 50%, 
+                var(--neon-cyan) 100%);
+            border-radius: 8px;
+            position: relative;
+            transition: width 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                transparent);
+            animation: progressShimmer 2s infinite;
+        }
+        
+        .percentage-display {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 25px 0;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 25px rgba(0, 247, 255, 0.5);
+        }
+        
+        .status-message {
+            text-align: center;
+            font-size: 1.1rem;
+            color: rgba(160, 231, 255, 0.95);
+            min-height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .status-message i {
+            font-size: 1.2rem;
+        }
+        
+        /* --- FINGERPRINT STAGE --- */
+        #fingerprintStage {
+            display: none;
+        }
+        
+        .fingerprint-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .fingerprint-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--neon-cyan);
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        
+        /* SIDIK JARI UKURAN REALISTIS (2.5cm ≈ 95px) */
+        .fingerprint-scanner {
+            width: 220px; /* Container lebih besar untuk efek */
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin: 15px 0 30px;
+            cursor: pointer;
+        }
+        
+        .fingerprint-print {
+            width: 95px; /* UKURAN REAL JEMPOL DEWASA */
+            height: 95px;
+            background: 
+                radial-gradient(circle at 50% 40%, 
+                    rgba(0, 100, 255, 0.2) 0%, 
+                    rgba(0, 100, 255, 0.1) 15%, 
+                    transparent 30%),
+                repeating-radial-gradient(circle at 50% 50%, 
+                    transparent 0, 
+                    rgba(0, 60, 150, 0.08) 40px);
+            border-radius: 50%;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(0, 150, 255, 0.3);
+            box-shadow: 
+                0 0 30px rgba(0, 100, 255, 0.15),
+                inset 0 0 20px rgba(0, 100, 255, 0.1);
+            animation: fingerprintPulse 4s ease-in-out infinite;
+        }
+        
+        /* DETAIL SIDIK JARI REALISTIS */
+        .fingerprint-print::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                /* WHORL PATTERN */
+                radial-gradient(ellipse at 50% 40%, 
+                    transparent 25%, 
+                    rgba(0, 150, 255, 0.15) 25.5%, 
+                    transparent 26%) no-repeat,
+                /* RIDGE LINES */
+                repeating-linear-gradient(45deg, 
+                    transparent 0px, 
+                    transparent 8px, 
+                    rgba(0, 150, 255, 0.1) 8px, 
+                    rgba(0, 150, 255, 0.1) 10px),
+                repeating-linear-gradient(-45deg, 
+                    transparent 0px, 
+                    transparent 8px, 
+                    rgba(0, 150, 255, 0.08) 8px, 
+                    rgba(0, 150, 255, 0.08) 10px);
+            border-radius: 50%;
+        }
+        
+        .scanner-ring {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 2px solid rgba(0, 150, 255, 0.2);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .scanner-ring::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid rgba(0, 247, 255, 0.1);
+            border-radius: 50%;
+            animation: ringPulse 3s linear infinite;
+        }
+        
+        .scan-beam {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 3px;
+            background: linear-gradient(to bottom, 
+                transparent, 
+                var(--neon-cyan) 30%, 
+                var(--neon-cyan) 70%, 
+                transparent);
+            border-radius: 2px;
+            opacity: 0;
+            filter: blur(1px);
+            z-index: 3;
+        }
+        
+        .fingerprint-scanner.active .scan-beam {
+            animation: scanBeam 1.8s ease-in-out infinite;
+        }
+        
+        .instruction-text {
+            text-align: center;
+            font-size: 1.15rem;
+            color: rgba(160, 231, 255, 0.95);
+            margin: 25px 0 15px;
+            line-height: 1.5;
+            max-width: 320px;
+            min-height: 55px;
+        }
+        
+        .verification-progress {
+            width: 85%;
+            max-width: 320px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        /* === FOOTER === */
+        .footer {
+            margin-top: auto;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: rgba(100, 150, 200, 0.6);
+            border-top: 1px solid rgba(0, 80, 255, 0.1);
+            line-height: 1.4;
+        }
+        
+        /* === ANIMATIONS === */
+        @keyframes progressShimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        @keyframes fingerprintPulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(0, 100, 255, 0.15), inset 0 0 20px rgba(0, 100, 255, 0.1); }
+            50% { box-shadow: 0 0 40px rgba(0, 100, 255, 0.25), inset 0 0 25px rgba(0, 100, 255, 0.15); }
+        }
+        
+        @keyframes ringPulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 0.5; }
+        }
+        
+        @keyframes scanBeam {
+            0% { top: 0; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        
+        @keyframes vibrate {
+            0%, 100% { transform: translate(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translate(-1px, 1px); }
+            20%, 40%, 60%, 80% { transform: translate(1px, -1px); }
+        }
+        
+        .vibrate {
+            animation: vibrate 0.3s linear;
+        }
+        
+        /* === RESPONSIVE === */
+        @media (max-width: 480px) {
+            .app-container { padding: 20px 16px; }
+            .header-image { height: 140px; }
+            .main-title { font-size: 3.5rem; letter-spacing: 10px; }
+            .security-badges { flex-direction: column; align-items: center; gap: 12px; }
+            .badge { width: 200px; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER -->
+        <div class="header-section">
+            <div class="header-image">
+                <img src="https://files.catbox.moe/o3ao0e.jpg" alt="XCVI Security Platform" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=color:#666;text-align:center;padding:60px 20px;>XCVI Security Platform</div>';">
+            </div>
+            
+            <div class="title-group">
+                <div class="main-title">XCVI</div>
+                <div class="subtitle">VERSION 5 • FREE ACCESS</div>
+            </div>
+            
+            <div class="security-badges">
+                <div class="badge secure">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>WELCOME</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- LOADING STAGE -->
+        <div class="content-stage" id="loadingStage">
+            <div class="loading-group">
+                <div class="loading-label">
+                    <span>System Initialization</span>
+                    <span id="percentageText">0%</span>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-fill" id="loadingBar"></div>
+                </div>
+                
+                <div class="percentage-display" id="percentageDisplay">0%</div>
+                
+                <div class="status-message" id="statusMessage">
+                    <i class="fas fa-circle-notch fa-spin"></i>
+                    <span id="statusText">Initializing Secure Kernel...</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FINGERPRINT STAGE -->
+        <div class="content-stage" id="fingerprintStage">
+            <div class="fingerprint-section">
+                <div class="fingerprint-title">
+                    <i class="fas fa-fingerprint"></i>
+                    <span>VERIFICATION REQUIRED</span>
+                </div>
+                
+                <div class="fingerprint-scanner" id="fingerprintScanner">
+                    <div class="scanner-ring"></div>
+                    <div class="fingerprint-print"></div>
+                    <div class="scan-beam"></div>
+                </div>
+                
+                <div class="instruction-text" id="instructionText">
+                    <i class="fas fa-hand-point-up"></i>
+                    <span>PRESS & HOLD fingerprint for 2 seconds</span>
+                </div>
+                
+                <div class="progress-container verification-progress" id="verifyProgress">
+                    <div class="progress-fill" id="verificationBar" style="width: 0%"></div>
+                </div>
+                
+                <div class="status-message" id="fingerprintStatus">
+                    <i class="fas fa-check-circle" style="color:#00FF88;"></i>
+                    <span>System ready for authentication</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            © Powered by Wanz Official<br><br>
+            <span style="color:rgba(0, 247, 255, 0.7);"></span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('XCVI V5 FREE - Initializing Professional Security Interface');
+            initLoadingSequence();
+            setupFingerprintScanner();
+        });
+        
+        // ==================== STAGE ELEMENTS ====================
+        const loadingStage = document.getElementById('loadingStage');
+        const fingerprintStage = document.getElementById('fingerprintStage');
+        const loadingBar = document.getElementById('loadingBar');
+        const percentageText = document.getElementById('percentageText');
+        const percentageDisplay = document.getElementById('percentageDisplay');
+        const statusText = document.getElementById('statusText');
+        const statusMessage = document.getElementById('statusMessage');
+        const fingerprintScanner = document.getElementById('fingerprintScanner');
+        const instructionText = document.getElementById('instructionText');
+        const fingerprintStatus = document.getElementById('fingerprintStatus');
+        const verificationBar = document.getElementById('verificationBar');
+        const verifyProgress = document.getElementById('verifyProgress');
+        
+        // ==================== LOADING SEQUENCE ====================
+        const systemMessages = [
+            { icon: 'fa-microchip', text: 'Initializing Secure Kernel...' },
+            { icon: 'fa-database', text: 'Loading Encrypted Databases...' },
+            { icon: 'fa-satellite-dish', text: 'Establishing Secure Link...' },
+            { icon: 'fa-lock', text: 'Applying AES-256 Encryption...' },
+            { icon: 'fa-shield-alt', text: 'Activating Security Protocols...' },
+            { icon: 'fa-fingerprint', text: 'Biometric Module Online...' },
+            { icon: 'fa-check-circle', text: 'System Ready for Authentication' }
+        ];
+        
+        function initLoadingSequence() {
+            let progress = 0;
+            const target = 100;
+            const interval = setInterval(() => {
+                // Smooth progress with slight randomness
+                progress += (Math.random() * 3) + 1.5;
+                
+                if (progress >= target) {
+                    progress = target;
+                    clearInterval(interval);
+                    
+                    // Transition to fingerprint stage
+                    setTimeout(() => {
+                        loadingStage.style.display = 'none';
+                        fingerprintStage.style.display = 'flex';
+                        
+                        // Activate fingerprint scanner
+                        setTimeout(() => {
+                            fingerprintScanner.classList.add('active');
+                            triggerVibration([30]);
+                        }, 400);
+                    }, 800);
+                }
+                
+                // Update UI
+                loadingBar.style.width = `${progress}%`;
+                percentageText.textContent = `${Math.floor(progress)}%`;
+                percentageDisplay.textContent = `${Math.floor(progress)}%`;
+                
+                // Update status message based on progress
+                const messageIndex = Math.min(
+                    Math.floor(progress / (100 / systemMessages.length)), 
+                    systemMessages.length - 1
+                );
+                
+                const currentMsg = systemMessages[messageIndex];
+                statusText.textContent = currentMsg.text;
+                statusMessage.innerHTML = `
+                    <i class="fas ${currentMsg.icon} ${progress < 100 ? 'fa-spin' : ''}"></i>
+                    <span>${currentMsg.text}</span>
+                `;
+                
+                // Final percentage effect
+                if (progress > 95) {
+                    percentageDisplay.style.color = '#00FF88';
+                    percentageDisplay.style.textShadow = '0 0 30px rgba(0, 255, 136, 0.5)';
+                }
+            }, 80);
+        }
+        
+        // ==================== FINGERPRINT AUTHENTICATION ====================
+        let isScanning = false;
+        let isHolding = false;
+        let holdTimeout = null;
+        let scanInterval = null;
+        
+        function setupFingerprintScanner() {
+            // Touch/Mouse Start
+            ['touchstart', 'mousedown'].forEach(event => {
+                fingerprintScanner.addEventListener(event, (e) => {
+                    e.preventDefault();
+                    if (isScanning) return;
+                    
+                    isHolding = true;
+                    
+                    // Update UI for hold state
+                    instructionText.innerHTML = `
+                        <i class="fas fa-hourglass-half"></i>
+                        <span>HOLD FOR 2 SECONDS...</span>
+                    `;
+                    fingerprintStatus.innerHTML = `
+                        <i class="fas fa-sync fa-spin"></i>
+                        <span>Preparing biometric scan...</span>
+                    `;
+                    
+                    // Start hold timer (2 seconds)
+                    holdTimeout = setTimeout(() => {
+                        startBiometricScan();
+                    }, 2000);
+                    
+                    triggerVibration([40]);
+                });
+            });
+            
+            // Touch/Mouse End
+            ['touchend', 'touchcancel', 'mouseup', 'mouseleave'].forEach(event => {
+                document.addEventListener(event, () => {
+                    if (isHolding && !isScanning) {
+                        clearTimeout(holdTimeout);
+                        resetFingerprintUI();
+                        triggerVibration([60]);
+                    }
+                });
+            });
+        }
+        
+        function startBiometricScan() {
+            if (isScanning) return;
+            
+            isScanning = true;
+            isHolding = false;
+            
+            // Update UI for scanning
+            instructionText.innerHTML = `
+                <i class="fas fa-hand-paper"></i>
+                <span>KEEP FINGER STEADY...</span>
+            `;
+            
+            fingerprintStatus.innerHTML = `
+                <i class="fas fa-sync fa-spin"></i>
+                <span>Scanning biometric pattern...</span>
+            `;
+            
+            verifyProgress.style.display = 'block';
+            verificationBar.style.width = '0%';
+            
+            // Initial vibration
+            triggerVibration([50, 30, 50]);
+            
+            // Simulate scanning progress
+            let scanProgress = 0;
+            scanInterval = setInterval(() => {
+                scanProgress += (Math.random() * 5) + 3;
+                
+                if (scanProgress >= 100) {
+                    scanProgress = 100;
+                    clearInterval(scanInterval);
+                    
+                    // Scan complete
+                    verificationBar.style.width = '100%';
+                    fingerprintScanner.classList.remove('active');
+                    
+                    // Success state
+                    setTimeout(() => {
+                        fingerprintStatus.innerHTML = `
+                            <i class="fas fa-check-circle" style="color:#00FF88;"></i>
+                            <span>IDENTITY CONFIRMED • ACCESS GRANTED</span>
+                        `;
+                        
+                        instructionText.innerHTML = `
+                            <i class="fas fa-user-check"></i>
+                            <span>Redirecting to secure portal...</span>
+                        `;
+                        
+                        triggerVibration([100, 50, 150, 50, 100]);
+                        
+                        // Redirect after delay
+                        setTimeout(() => {
+                            window.location.href = 'http://sudinkominfotik.kantinvps.my.id:3001';
+                        }, 1800);
+                    }, 500);
+                } else {
+                    verificationBar.style.width = `${scanProgress}%`;
+                    
+                    // Periodic vibration during scan
+                    if (Math.floor(scanProgress) % 25 === 0) {
+                        triggerVibration([20]);
+                    }
+                }
+            }, 120);
+        }
+        
+        function resetFingerprintUI() {
+            isHolding = false;
+            isScanning = false;
+            
+            clearTimeout(holdTimeout);
+            clearInterval(scanInterval);
+            
+            fingerprintScanner.classList.add('active');
+            verifyProgress.style.display = 'none';
+            verificationBar.style.width = '0%';
+            
+            instructionText.innerHTML = `
+                <i class="fas fa-hand-point-up"></i>
+                <span>PRESS & HOLD fingerprint for 2 seconds</span>
+            `;
+            
+            fingerprintStatus.innerHTML = `
+                <i class="fas fa-check-circle" style="color:#00FF88;"></i>
+                <span>System ready for authentication</span>
+            `;
+        }
+        
+        // ==================== HAPTIC FEEDBACK ====================
+        function triggerVibration(pattern) {
+            if (navigator.vibrate && pattern.length > 0) {
+                navigator.vibrate(pattern);
+            }
+        }
+        
+        // ==================== ERROR HANDLING ====================
+        window.addEventListener('error', (e) => {
+            console.error('XCVI System Error:', e.error);
+            statusText.textContent = 'System Error - Please refresh';
+            statusMessage.innerHTML = `<i class="fas fa-exclamation-triangle"></i><span>System Error</span>`;
+        });
+        
+        // Image fallback
+        const headerImg = document.querySelector('.header-image img');
+        if (headerImg) {
+            headerImg.onerror = () => {
+                headerImg.style.display = 'none';
+                const parent = headerImg.parentElement;
+                parent.innerHTML = `
+                    <div style="
+                        color: #666;
+                        text-align: center;
+                        padding: 60px 20px;
+                        font-size: 1.2rem;
+                        font-weight: 600;
+                        background: rgba(10, 20, 40, 0.5);
+                        border-radius: 20px;
+                        height: 100%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    ">
+                        <div>
+                            <i class="fas fa-shield-alt" style="font-size:2.5rem; margin-bottom:15px; display:block; color:#0066FF;"></i>
+                            XCVI SECURITY PLATFORM
+                        </div>
+                    </div>
+                `;
+            };
+        }
+    </script>
+</body>
+</html>
